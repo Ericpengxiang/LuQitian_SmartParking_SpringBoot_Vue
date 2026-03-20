@@ -1,0 +1,20 @@
+# Maven
+parking-backend/target/
+parking-backend/*.jar
+
+# Node
+parking-frontend/node_modules/
+parking-frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+__MACOSX/
+.DS_Store
+*.log
+
+# Java
+*.class

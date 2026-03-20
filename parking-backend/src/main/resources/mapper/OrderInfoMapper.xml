@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.parking.mapper.OrderInfoMapper">
+    <resultMap id="BaseResultMap" type="com.parking.entity.OrderInfo">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="space_id" property="spaceId"/>
+        <result column="reservation_id" property="reservationId"/>
+        <result column="entry_time" property="entryTime"/>
+        <result column="exit_time" property="exitTime"/>
+        <result column="duration" property="duration"/>
+        <result column="amount" property="amount"/>
+        <result column="pay_status" property="payStatus"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM order_info
+        <where>
+            <if test="payStatus != null">
+                AND pay_status = #{payStatus}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM order_info WHERE id = #{id}
+    </select>
+
+    <select id="selectByDateRange" resultMap="BaseResultMap">
+        SELECT * FROM order_info
+        WHERE create_time BETWEEN #{startDate} AND #{endDate}
+        ORDER BY create_time
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_info (user_id, space_id, reservation_id, entry_time, exit_time, duration, amount, pay_status)
+        VALUES (#{userId}, #{spaceId}, #{reservationId}, #{entryTime}, #{exitTime}, #{duration}, #{amount}, #{payStatus})
+    </insert>
+
+    <update id="update">
+        UPDATE order_info
+        <set>
+            <if test="exitTime != null">exit_time = #{exitTime},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="payStatus != null">pay_status = #{payStatus},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePayStatus">
+        UPDATE order_info SET pay_status = #{payStatus} WHERE id = #{id}
+    </update>
+</mapper>
